@@ -1,0 +1,70 @@
+<div class="container mt-4">
+  <h3 class="mb-4">Cadastro de Pacientes</h3>
+
+  <!-- Formulário -->
+  <form (ngSubmit)="salvar()">
+    <div class="mb-3">
+      <label>Nome</label>
+      <input class="form-control" [(ngModel)]="paciente.nome" name="nome" required />
+    </div>
+
+    <div class="mb-3">
+      <label>Telefone</label>
+      <input class="form-control" [(ngModel)]="paciente.telefone" name="telefone" required />
+    </div>
+
+    <div class="mb-3">
+      <label>Sexo</label>
+      <select class="form-control" [(ngModel)]="paciente.sexo" name="sexo" required>
+        <option value="">Selecione</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Feminino">Feminino</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Email</label>
+      <input class="form-control" [(ngModel)]="paciente.email" name="email" required />
+    </div>
+
+    <button class="btn btn-primary me-2" type="submit">
+      {{ paciente.id ? 'Atualizar' : 'Cadastrar' }}
+    </button>
+    <button
+      class="btn btn-secondary"
+      type="button"
+      (click)="cancelarEdicao()"
+      *ngIf="paciente.id"
+    >
+      Cancelar
+    </button>
+  </form>
+
+  <hr class="my-4" />
+
+  <!-- Lista de pacientes -->
+  <h4>Pacientes Cadastrados</h4>
+  <table class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Telefone</th>
+        <th>Sexo</th>
+        <th>Email</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of pacientes">
+        <td>{{ p.nome }}</td>
+        <td>{{ p.telefone }}</td>
+        <td>{{ p.sexo }}</td>
+        <td>{{ p.email }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="editar(p)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="excluir(p.id)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

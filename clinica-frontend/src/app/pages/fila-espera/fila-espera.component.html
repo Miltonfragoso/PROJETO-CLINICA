@@ -1,0 +1,76 @@
+<div class="container mt-4">
+  <h2>Fila de Espera</h2>
+
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Nº Atendimento</th>
+        <th>Nome</th>
+        <th>Telefone</th>
+        <th>Especialidade</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of fila">
+        <td>{{ item.numeroSequencial }}</td>
+
+        <!-- Nome -->
+        <td *ngIf="editando?.atendimentoId !== item.atendimentoId">{{ item.nomePaciente }}</td>
+        <td *ngIf="editando?.atendimentoId === item.atendimentoId">
+          <input [(ngModel)]="editando.nomePaciente" class="form-control" />
+        </td>
+
+        <!-- Telefone -->
+        <td *ngIf="editando?.atendimentoId !== item.atendimentoId">{{ item.telefone }}</td>
+        <td *ngIf="editando?.atendimentoId === item.atendimentoId">
+          <input [(ngModel)]="editando.telefone" class="form-control" />
+        </td>
+
+        <!-- Especialidade -->
+        <td>{{ item.triagem?.especialidade || '-' }}</td>
+
+        <!-- Status -->
+        <td>
+          <span
+            [class.text-success]="item.status === 'Em atendimento'"
+            [class.text-warning]="item.status === 'Aguardando'">
+            {{ item.status }}
+          </span>
+        </td>
+
+        <!-- Ações -->
+        <td>
+          <!-- Botão de chamar paciente -->
+          <button class="btn btn-success btn-sm me-1" (click)="chamarPaciente(item)" title="Chamar paciente">
+            <i class="bi bi-bell"></i>
+          </button>
+
+          <!-- Botões de edição -->
+          <ng-container *ngIf="editando?.atendimentoId !== item.atendimentoId; else editButtons">
+            <button class="btn btn-primary btn-sm me-1" (click)="editar(item)" title="Editar paciente">
+              <i class="bi bi-pencil"></i>
+            </button>
+          </ng-container>
+
+          <!-- Quando estiver editando -->
+          <ng-template #editButtons>
+            <button class="btn btn-success btn-sm me-1" (click)="salvarEdicao()" title="Salvar alterações">
+              <i class="bi bi-check-lg"></i>
+            </button>
+            <button class="btn btn-secondary btn-sm me-1" (click)="cancelarEdicao()" title="Cancelar edição">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </ng-template>
+
+          <!-- Botão de exclusão -->
+          <button class="btn btn-danger btn-sm" (click)="excluir(item)" title="Excluir paciente">
+            <i class="bi bi-trash3"></i>
+          </button>
+        </td>
+
+      </tr>
+    </tbody>
+  </table>
+</div>

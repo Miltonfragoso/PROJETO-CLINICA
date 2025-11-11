@@ -1,0 +1,40 @@
+<div class="container mt-4">
+  <h2>Triagem</h2>
+
+  <form (ngSubmit)="registrarTriagem()">
+    <div class="mb-3">
+      <label>Paciente</label>
+      <select class="form-select" [(ngModel)]="triagem.pacienteId" name="pacienteId" required>
+        <option value="" disabled selected>Selecione o paciente</option>
+        <option *ngFor="let p of pacientes" [value]="p.id">{{p.nome}}</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Sintomas</label>
+      <input type="text" class="form-control" [(ngModel)]="triagem.sintomas" name="sintomas" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Pressão Arterial</label>
+      <input type="text" class="form-control" [(ngModel)]="triagem.pressaoArterial" name="pressaoArterial" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Peso (kg)</label>
+      <input type="number" class="form-control" [(ngModel)]="triagem.peso" name="peso">
+    </div>
+
+    <div class="mb-3">
+      <label>Altura (cm)</label>
+      <input type="number" class="form-control" [(ngModel)]="triagem.altura" name="altura">
+    </div>
+
+    <div class="mb-3">
+      <label>Especialidade</label>
+      <input type="text" class="form-control" [(ngModel)]="triagem.especialidade" name="especialidade">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registrar Triagem</button>
+  </form>
+</div>
